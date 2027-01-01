@@ -1,0 +1,192 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=128 N=2 K=2048 dt=0
+[gemm-decide] M=128 N=2 K=2048 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=2 K=2048
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=2 K=2048
+
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=64, bits=4) ... FAIL
+[gemm-pipe] FILL M=128 N=3 K=2048 dt=0
+[gemm-decide] M=128 N=3 K=2048 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=64, bits=4) ... FAIL
+[gemm-pipe] FILL M=128 N=2 K=4096 dt=0
+[gemm-decide] M=128 N=2 K=4096 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=64, bits=4) ... FAIL
+[gemm-pipe] FILL M=128 N=3 K=4096 dt=0
+[gemm-decide] M=128 N=3 K=4096 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=64, bits=4) ... FAIL
+[gemm-decide] M=128 N=2 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=64, bits=8) ... FAIL
+[gemm-decide] M=128 N=3 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=64, bits=8) ... FAIL
+[gemm-decide] M=128 N=2 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=64, bits=8) ... FAIL
+[gemm-decide] M=128 N=3 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=64, bits=8) ... FAIL
+[gemm-decide] M=128 N=2 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=32, bits=4) ... FAIL
+[gemm-decide] M=128 N=3 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=32, bits=4) ... FAIL
+[gemm-decide] M=128 N=2 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=32, bits=4) ... FAIL
+[gemm-decide] M=128 N=3 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=32, bits=4) ... FAIL
+[gemm-decide] M=128 N=2 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=32, bits=8) ... FAIL
+[gemm-decide] M=128 N=3 K=2048 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=32, bits=8) ... FAIL
+[gemm-decide] M=128 N=2 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=32, bits=8) ... FAIL
+[gemm-decide] M=128 N=3 K=4096 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=32, bits=8) ... FAIL
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=64, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.14745, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=64, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(1.98328, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=64, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.45185, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=64, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.88932, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=64, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.09511, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=64, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(1.99541, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=64, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.50159, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=64, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.8442, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=32, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.06013, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=32, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.01285, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=32, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.50958, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=32, bits=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.81831, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=2048, N=128, group_size=32, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.08883, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=2048, N=128, group_size=32, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(1.99892, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=2, K=4096, N=128, group_size=32, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.51339, dtype=float32) not less than 0.002
+
+======================================================================
+FAIL: test_qvm_splitk_multi_row (test_quantized.TestQuantized.test_qvm_splitk_multi_row) (M=3, K=4096, N=128, group_size=32, bits=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 936, in test_qvm_splitk_multi_row
+    self.assertLess((y_q - y_hat).abs().max(), 2e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(2.83612, dtype=float32) not less than 0.002
+
+----------------------------------------------------------------------
+Ran 1 test in 0.876s
+
+FAILED (failures=16)

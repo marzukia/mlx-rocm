@@ -1,0 +1,24 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qmm_large_dims (test_quantized.TestQuantized.test_qmm_large_dims) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=32840 N=16 K=128 dt=2
+[gemm-decide] M=32840 N=16 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=32840 N=16 K=128
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=32840 N=16 K=128
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[gemm-pipe] FILL M=32840 N=18 K=128 dt=2
+[gemm-decide] M=32840 N=18 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=32840 N=32 K=128 dt=2
+[gemm-decide] M=32840 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=32840 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=32840 N=33 K=128 dt=2
+[gemm-decide] M=32840 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=32840 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=64 N=33000 K=128 dt=2
+[gemm-decide] M=64 N=33000 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.545s
+
+OK

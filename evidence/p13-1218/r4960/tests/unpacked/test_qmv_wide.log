@@ -1,0 +1,1264 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=256 N=18 K=128 dt=0
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=256 N=18 K=128
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=256 N=18 K=128
+[gemm-pipe] FILL M=67 N=18 K=128 dt=0
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=18 K=512 dt=0
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=67 N=18 K=512 dt=0
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=128 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=512 dt=0 batch=1 path=pipe algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=512, B=1, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=512, B=3, mode='nvfp4') ... ERROR
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=1, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=3, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=1, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=1, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=3, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=3, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=1, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=3, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=3, mode='mxfp8') ... FAIL
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=3, mode='mxfp8') ... FAIL
+[gemm-pipe] FILL M=10 N=18 K=32 dt=0
+[gemm-decide] M=10 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, K=32, N=10, bits=4, group_size=16, mode='nvfp4') ... ERROR
+[gemm-pipe] FILL M=7 N=18 K=32 dt=0
+[gemm-decide] M=7 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, K=32, N=7, bits=4, group_size=16, mode='nvfp4') ... ERROR
+[gemm-pipe] FILL M=5 N=18 K=64 dt=0
+[gemm-decide] M=5 N=18 K=64 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, K=64, N=5, bits=4, group_size=16, mode='nvfp4') ... ERROR
+[gemm-pipe] FILL M=3 N=18 K=64 dt=0
+[gemm-decide] M=3 N=18 K=64 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, K=64, N=3, bits=4, group_size=16, mode='nvfp4') ... ERROR
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=6, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=512, B=1, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=512, B=3, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=2, K=32, N=10, bits=4, group_size=16, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 847, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, K=32, N=7, bits=4, group_size=16, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 847, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, K=64, N=5, bits=4, group_size=16, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 847, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, K=64, N=3, bits=4, group_size=16, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 847, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=67, K=128, B=1, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=67, K=128, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=67, K=128, B=1, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=256, K=128, B=1, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=9, N=67, K=128, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=256, K=512, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=3, N=67, K=512, B=1, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=4, N=256, K=512, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=5, N=256, K=512, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+======================================================================
+FAIL: test_qmv_wide (test_quantized.TestQuantized.test_qmv_wide) (M=7, N=256, K=512, B=3, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 818, in test_qmv_wide
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+----------------------------------------------------------------------
+Ran 1 test in 2.800s
+
+FAILED (failures=10, errors=60)

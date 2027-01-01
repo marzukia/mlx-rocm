@@ -1,0 +1,27 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qmm_small_m_block (test_quantized.TestQuantized.test_qmm_small_m_block) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=8256 N=14 K=1024 dt=2
+[gemm-decide] M=8256 N=14 K=1024 dt=2 batch=2 path=heuristic algo=21250200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=21250200000000000000000000000000 ws_required=0 ws_granted=0 M=8256 N=14 K=1024
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=21250200000000000000000000000000 ws_required=0 ws_granted=0 M=8256 N=14 K=1024
+
+  test_qmm_small_m_block (test_quantized.TestQuantized.test_qmm_small_m_block) (mode='mxfp4', group_size=None, bits=None, M=14, N=8256, batch=()) ... ERROR
+
+======================================================================
+ERROR: test_qmm_small_m_block (test_quantized.TestQuantized.test_qmm_small_m_block) (mode='mxfp4', group_size=None, bits=None, M=14, N=8256, batch=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 560, in test_qmm_small_m_block
+    self.assertLess((y_ref - y).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: hipLaunchKernel( func, grid_dim, block_dim, params, smem_bytes, stream_) failed: invalid configuration argument
+
+----------------------------------------------------------------------
+Ran 1 test in 0.574s
+
+FAILED (errors=1)

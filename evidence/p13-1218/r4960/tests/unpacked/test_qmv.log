@@ -1,0 +1,78 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qmv (test_quantized.TestQuantized.test_qmv) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=256 N=18 K=256 dt=0
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=b9420200000000000000000000000000 ws_required=0 ws_granted=0 M=256 N=18 K=256
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=b9420200000000000000000000000000 ws_required=0 ws_granted=0 M=256 N=18 K=256
+[gemm-pipe] FILL M=512 N=18 K=256 dt=0
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=67 N=18 K=256 dt=0
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=18 K=64 dt=0
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=18 K=64 dt=0
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=67 N=18 K=64 dt=0
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=64 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=67 N=18 K=256 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.983s
+
+OK

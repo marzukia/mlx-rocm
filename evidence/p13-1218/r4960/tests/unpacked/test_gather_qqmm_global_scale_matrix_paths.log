@@ -1,0 +1,23 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_gather_qqmm_global_scale_matrix_paths (test_quantized.TestQuantized.test_gather_qqmm_global_scale_matrix_paths) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+ERROR
+
+======================================================================
+ERROR: test_gather_qqmm_global_scale_matrix_paths (test_quantized.TestQuantized.test_gather_qqmm_global_scale_matrix_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 1684, in test_gather_qqmm_global_scale_matrix_paths
+    check(x, rhs, sorted_indices=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 1679, in check
+    self.assertLess(error.max() / scale, 3e-2)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: GatherQQMM::eval_gpu not implemented
+
+----------------------------------------------------------------------
+Ran 1 test in 0.386s
+
+FAILED (errors=1)

@@ -1,0 +1,57 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_gather_qmm_sorted (test_quantized.TestQuantized.test_gather_qmm_sorted) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=512 N=15 K=512 dt=2
+[gemm-decide] M=512 N=15 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=512 N=15 K=512
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=512 N=15 K=512
+[gemm-pipe] FILL M=512 N=20 K=512 dt=2
+[gemm-decide] M=512 N=20 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=14 K=512 dt=2
+[gemm-decide] M=512 N=14 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=15 K=512 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+
+  test_gather_qmm_sorted (test_quantized.TestQuantized.test_gather_qmm_sorted) (L=32, K=512, D=544, E=4, I=2, transpose=True, mode='mxfp4') ... FAIL
+  test_gather_qmm_sorted (test_quantized.TestQuantized.test_gather_qmm_sorted) (L=32, K=512, D=544, E=4, I=2, transpose=True, mode='nvfp4') ... ERROR
+  test_gather_qmm_sorted (test_quantized.TestQuantized.test_gather_qmm_sorted) (L=32, K=512, D=544, E=4, I=2, transpose=True, mode='mxfp8') ... FAIL
+[gemm-pipe] FILL M=512 N=21 K=512 dt=2
+[gemm-decide] M=512 N=21 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=17 K=512 dt=2
+[gemm-decide] M=512 N=17 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=16 K=512 dt=2
+[gemm-decide] M=512 N=16 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=24 K=512 dt=2
+[gemm-decide] M=512 N=24 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=74 K=512 dt=2
+[gemm-decide] M=512 N=74 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=60 K=512 dt=2
+[gemm-decide] M=512 N=60 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=67 K=512 dt=2
+[gemm-decide] M=512 N=67 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=55 K=512 dt=2
+[gemm-decide] M=512 N=55 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=82 K=512 dt=2
+[gemm-decide] M=512 N=82 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=51 K=512 dt=2
+[gemm-decide] M=512 N=51 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=63 K=512 dt=2
+[gemm-decide] M=512 N=63 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=512 N=70 K=512 dt=2
+[gemm-decide] M=512 N=70 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=555 N=82 K=512 dt=2
+[gemm-decide] M=555 N=82 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=555 N=51 K=512 dt=2
+[gemm-decide] M=555 N=51 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=555 N=63 K=512 dt=2
+[gemm-decide] M=555 N=63 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=555 N=70 K=512 dt=2
+[gemm-decide] M=555 N=70 K=512 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=82 K=512 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=51 K=512 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=63 K=512 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=512 N=70 K=512 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+  test_gather_qmm_sorted (test_quantized.TestQuantized.test_gather_qmm_sorted) (L=64, K=512, D=512, E=4, I=2, transpose=False, mode='affine') ... FAIL
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+VGPU(0x188975d0) hang analysis:
+SWq=0x790a271fa000, HWq=0x790738100000, id=2, priority=1, Dispatch Header = 0xd02 (type=2, barrier=1, acquire=2, release=1), setup=3, grid=[256, 2, 128], workgroup=[256, 1, 1], private_seg_size=0, group_seg_size=0, kernel_obj=0x79070168ba00, kernarg_address=0x790709c18400, completion_signal=0x0, rptr=1317, wptr=1318
+:0:rocdevice.cpp            :3901: 2532186503784 us:  Memory Fault Error [host: <NEON>, GPU index: 0, faulting addr: 0x7906eb401000, kernel: void mlx::core::rocm::gather_qmv_kernel<hip_bfloat16, hip_bfloat16, 4, 32, true>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned int const*, unsigned int const*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int, hip_bfloat16*, int, int, int, int, int, bool, bool, long)]
