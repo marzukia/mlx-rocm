@@ -2,8 +2,7 @@
 
 VERDICT: BROKEN
 
-The terminal measurements and the R4949-to-R4955 correction hold. The assertion that hosted and
-mirror share record head 9729a99e is contradicted by the mirror, and the active state of the next
+The terminal measurements and the R4949-to-R4955 correction hold. The assertion that hosted and mirror share record head 9729a99e is contradicted by the mirror, and the active state of the next
 A/B is not independently sourced.
 
 ## PER ASSERTION
@@ -52,8 +51,7 @@ A/B is not independently sourced.
    98c9ffe9:evidence/p13-1218/briefs/2026-12-29-high-roi-decode-work.md contains the quoted operator
    priorities and packed/full-width logits scope; it is unchanged at 9729a99e. Both frozen pin files
    have identical blob IDs at 98c9ffe9, def837d62 and 9729a99e. However, 3373 is cloudy-authored
-   memory, not a Jimmy/run-API source read in this run, so actual active state is cannot tell. The
-   specific A/B remains cloudy's proposal, not an operator gate, as excluded in the brief.
+   memory, not a Jimmy/run-API source read in this run, so actual active state is cannot tell. The specific A/B remains cloudy's proposal, not an operator gate, as excluded in the brief.
 
 ## COPES FOUND
 
