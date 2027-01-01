@@ -19,7 +19,7 @@ echo "TEST-START $(date -u) arm=$ARM py=$PY repo=$REPO methods=$(echo $TESTS | w
 total=0 pass=0 skip=0 fail=0
 for t in $TESTS; do
   total=$((total + 1))
-  timeout 120 "$PY" test_quantized.py "TestQuantized.$t" -v > "$OUT/$t.log" 2>&1
+  timeout 120 "$PY" "$REPO/.r4960/r4960_test_exit.py" "TestQuantized.$t" -v > "$OUT/$t.log" 2>&1
   rc=$?
   summary=$(grep -aE "^(OK|FAILED|SKIPPED)" "$OUT/$t.log" | tail -1)
   if echo "$summary" | grep -q "skipped"; then v=SKIP; skip=$((skip + 1))
