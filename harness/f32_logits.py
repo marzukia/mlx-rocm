@@ -137,16 +137,11 @@ def wrap_f32_logits(model):
             if flag_val == "1" and hidden.ndim == 3 and hidden.shape[1] > 1:
                 hidden = hidden[:, -1:, :]
             if packed:
-                out = mx.quantized_matmul(
-                    hidden.astype(mx.float32),
-                    w_src,
-                    scales=holder.scales,
-                    biases=getattr(holder, "biases", None),
-                    transpose=True,
-                    group_size=holder.group_size,
-                    bits=holder.bits,
-                    mode=getattr(holder, "mode", "affine"),
-                )
+                w32 = st["cache"].get(key)
+                if w32 is None:
+                    w32 = _f32_weights(holder, w_src)
+                    st["cache"][key] = w32
+                out = mx.matmul(hidden.astype(mx.float32), w32.T)
             else:
                 out = mx.matmul(hidden.astype(mx.float32), w32.T)
             b = getattr(holder, "bias", None)
