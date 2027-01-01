@@ -1,0 +1,25 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_gather_qmm_matrix_path (test_quantized.TestQuantized.test_gather_qmm_matrix_path) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+VGPU(0x46e0190) hang analysis:
+SWq=0x7e9778f58000, HWq=0x7e9460400000, id=2, priority=1, Dispatch Header = 0xd02 (type=2, barrier=1, acquire=2, release=1), setup=3, grid=[16384, 2, 3], workgroup=[256, 1, 1], private_seg_size=0, group_seg_size=0, kernel_obj=0x7e944ea8ba00, kernarg_address=0x7e945e011000, completion_signal=0x0, rptr=162, wptr=172
+:0:rocdevice.cpp            :3901: 2537676163314 us:  Memory Fault Error [host: <NEON>, GPU index: 0, faulting addr: 0x7e945d000000, kernel: void mlx::core::rocm::gather_qmv_kernel<hip_bfloat16, hip_bfloat16, 4, 32, true>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned int const*, unsigned int const*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int, hip_bfloat16*, int, int, int, int, int, bool, bool, long)]
+
+  test_gather_qmm_matrix_path (test_quantized.TestQuantized.test_gather_qmm_matrix_path) (mode='mxfp4') ... ERROR
+
+======================================================================
+ERROR: test_gather_qmm_matrix_path (test_quantized.TestQuantized.test_gather_qmm_matrix_path) (mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 1775, in test_gather_qmm_matrix_path
+    self.assertLess((y_q - y_hat).abs().max(), 1e-1)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: [HipEvent::wait] spin bound exceeded (100M spins; the completion did not arrive; g_decode_capturing=0)
+
+----------------------------------------------------------------------
+Ran 1 test in 10.433s
+
+FAILED (errors=1)

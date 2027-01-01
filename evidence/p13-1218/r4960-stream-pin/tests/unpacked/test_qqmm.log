@@ -1,0 +1,18 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_qqmm (test_quantized.TestQuantized.test_qqmm) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+
+  test_qqmm (test_quantized.TestQuantized.test_qqmm) (shape=(32, 128, 128), mode='mxfp8') ... FAIL
+
+======================================================================
+FAIL: test_qqmm (test_quantized.TestQuantized.test_qqmm) (shape=(32, 128, 128), mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 322, in test_qqmm
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(nan, dtype=float32) not less than 0.001
+
+----------------------------------------------------------------------
+Ran 1 test in 0.426s
+
+FAILED (failures=1)

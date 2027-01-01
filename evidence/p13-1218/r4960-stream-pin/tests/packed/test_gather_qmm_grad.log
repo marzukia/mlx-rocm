@@ -1,0 +1,18 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_gather_qmm_grad (test_quantized.TestQuantized.test_gather_qmm_grad) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+FAIL
+
+======================================================================
+FAIL: test_gather_qmm_grad (test_quantized.TestQuantized.test_gather_qmm_grad)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 2055, in test_gather_qmm_grad
+    self.assertTrue(mx.allclose(dx1, dx2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.440s
+
+FAILED (failures=1)

@@ -1,0 +1,47 @@
+M test_quantize_dequantize rc=0 PASS OK
+M test_mxfp4_quantize_dequantize rc=0 PASS OK
+M test_mxfp8_quantize_dequantize rc=0 PASS OK
+M test_mxfp8_block_scale_does_not_saturate rc=0 PASS OK
+M test_nvfp4_quantize_dequantize rc=0 PASS OK
+M test_qqmv rc=0 PASS OK
+M test_qqmm rc=1 FAIL FAILED (failures=1)
+M test_qqmm_global_scale_matrix_kernels rc=0 SKIP OK (skipped=1)
+M test_qmm rc=124 FAIL
+M test_qmm_large_dims rc=0 PASS OK
+M test_qmm_non_transposed rc=124 FAIL
+M test_qmm_small_m_block rc=1 FAIL FAILED (errors=1)
+M test_qmm_vjp rc=0 PASS OK
+M test_qmm_jvp rc=0 PASS OK
+M test_qmm_shapes rc=1 FAIL FAILED (failures=1)
+M test_qmv rc=0 PASS OK
+M test_fp_qmv rc=1 FAIL FAILED (failures=5, errors=41)
+M test_fp_qmv_large_output rc=1 FAIL FAILED (errors=6)
+M test_qmv_wide rc=1 FAIL FAILED (failures=3, errors=60)
+M test_qvm rc=124 FAIL
+M test_qvm_splitk rc=1 FAIL FAILED (failures=9, errors=1)
+M test_qvm_splitk_multi_row rc=1 FAIL FAILED (failures=16)
+M test_fp_qvm rc=1 FAIL FAILED (failures=74, errors=37)
+M test_fp_qmm_non_multiple_of_32 rc=124 FAIL
+M test_fp_qmm_non_multiple_of_32_vjp rc=1 FAIL FAILED (errors=6)
+M test_fp_gather_qmm_non_multiple_of_32 rc=1 FAIL FAILED (errors=12)
+M test_mode_error_cases rc=0 PASS OK
+M test_throw rc=0 PASS OK
+M test_small_matrix rc=0 PASS OK
+M test_non_multiples rc=1 FAIL FAILED (failures=1)
+M test_qmv_small_non_multiples rc=1 FAIL FAILED (errors=4)
+M test_gather_qmm rc=1 FAIL FAILED (failures=42, errors=9)
+M test_gather_qqmm rc=139 FAIL
+M test_gather_qqmm_global_scale_matrix_paths rc=1 FAIL FAILED (errors=1)
+M test_qmm_fp_type rc=0 PASS OK
+M test_gather_matmul_grad rc=1 FAIL FAILED (failures=1)
+M test_gather_qmm_matrix_path rc=1 FAIL FAILED (errors=1)
+M test_gather_qmm_sorted rc=124 FAIL
+M test_gather_qmm_sorted_nax_large_m rc=0 SKIP OK (skipped=1)
+M test_gather_qmm_sorted_sliced_weight rc=0 PASS OK
+M test_gather_qmm_sorted_unaligned_k rc=1 FAIL FAILED (errors=3)
+M test_gather_qmm_grad rc=1 FAIL FAILED (failures=1)
+M test_shape rc=1 FAIL FAILED (errors=1)
+M test_vjp_scales_biases rc=0 PASS OK
+M test_fp_vjp_scales_throws rc=0 PASS OK
+M test_gather_qmm_global_scale rc=139 FAIL
+M test_quantize_strided rc=0 PASS OK

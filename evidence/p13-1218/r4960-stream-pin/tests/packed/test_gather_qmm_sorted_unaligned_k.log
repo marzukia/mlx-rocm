@@ -1,0 +1,47 @@
+Secondary CUID not available: AMDCUID support not enabled.
+test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) ... [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+
+  test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=160) ... ERROR
+  test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=288) ... ERROR
+  test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=544) ... ERROR
+
+======================================================================
+ERROR: test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=160)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 2009, in test_gather_qmm_sorted_unaligned_k
+    self.assertLess((y_sorted - y_unsorted).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=288)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 2009, in test_gather_qmm_sorted_unaligned_k
+    self.assertLess((y_sorted - y_unsorted).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_sorted_unaligned_k (test_quantized.TestQuantized.test_gather_qmm_sorted_unaligned_k) (mode='nvfp4', K=544)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4960-correction/python/tests/test_quantized.py", line 2009, in test_gather_qmm_sorted_unaligned_k
+    self.assertLess((y_sorted - y_unsorted).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+----------------------------------------------------------------------
+Ran 1 test in 0.354s
+
+FAILED (errors=3)
