@@ -61,3 +61,48 @@ Check control: `DRY=1 python3 /home/cloudy/r4960-cope-scratch/audit_r4960.py` ra
 ## CURRENT READ — 2027-01-01 14:04Z
 
 The original BROKEN verdict is preserved above. Subsequent reads supersede the ref and wording findings: origin, box and the bare mirror now all resolve candidate/r4960-llama32-correction and candidate/packed-unpacked-logits-prep to 9840e1000a7ae93946573daac06cf3e2ccde7461, and candidate/r242-repeat-control to 3797c799eb8ddc1ec848892bc9263322ecd08d37. The raw archive MD5 is 255fecdf0699e971014680d6d0740695. The banked prompt is 2621dc4e.../1021 tokens; current prompt c5958a8112.../1022 tokens explains the raw logits mismatch. Direct hash comparison shows unpacked logits match the anchor in 5/5 processes and packed logits differ in 5/5. Both targeted-test runners exited 26 with 19 passes, 2 skips and 26 failures; status classes match in 47/47 methods, while test_fp_qmv and test_qmv_wide differ in complete rows. The 12274s duration is unsupported; available start and cancellation stamps give 11991s. stream_bank_match remains false in 10/10 raw payloads because no banked_stream_sha is supplied. The zero-code-diff note applies only to launch head 014db58d; 9840e100 adds four .r4960 harness files. Targeted tests remain FAIL as banked; no performance pass, merge or deploy is claimed.
+
+## RUN 4962 CURRENT READ
+
+VERDICT: BROKEN
+
+The named correction refs are reconciled on origin, box and the bare mirror, but the R4960 correction card and its erratum do not satisfy the byte-exact reconciliation order as written. Assertions 2 and 3 are contradicted by the sources read in this audit; packed logits and the stream-bank gate also remain not exact.
+Audit head: 88f611fa5c235403aaad46dcf12b762f2865dcc7. Active run record: 4962. Read-only evidence audit; no model load, build, benchmark, merge, deploy, database, remote-history or vLLM change.
+
+## PER ASSERTION
+
+1. FOLLOWS: YES. Sources read: `88f611fa:cope-4961-CARD.md` and `scripts/line_wrap_check.py`; the card retains `VERDICT: BROKEN` and adds `CURRENT READ`. `python3 scripts/line_wrap_check.py cope-4961-CARD.md` exited 0. The DRY summary parser detected an injected bad row; its real run recomputed each of `3797c799:evidence/p13-1218/r4960/tests/{packed,unpacked}/summary.txt` as 47 rows/arm, with 19 PASS + 2 SKIP + 26 FAIL = 47/arm and runner exit files containing 26. Status classes differ in 0/47 rows; complete rows differ in 2/47 rows, namely `test_fp_qmv` and `test_qmv_wide`. The card and manifest claim no performance pass.
+2. FOLLOWS: NO as written. Fresh `ls-remote` reads against origin, box and `/srv/fleetwork/mlx-rocm.git` matched all 12/12 named branch-ref reads: `candidate/r242-repeat-control` is `3797c799eb8ddc1ec848892bc9263322ecd08d37`; `candidate/r4960-llama32-correction` and `candidate/packed-unpacked-logits-prep` are `9840e1000a7ae93946573daac06cf3e2ccde7461`; `cope/4961-r4960-reconciliation` is `88f611fa5c235403aaad46dcf12b762f2865dcc7`. The GitHub open-PR API returned one row, PR #23, but both that API and `refs/pull/23/head` give full head `1aea7c32ca6caf222461c09082c18c3a3a0e1d02`, not the assertion's 32-character value `1aea7c32ca6caf222461c09082c16d02`.
+3. FOLLOWS: NO as written; the narrower hash claims follow. `md5sum` on box `/var/tmp/r4960-correction-9840.tar.gz` and on the downloaded scratch copy gives `255fecdf0699e971014680d6d0740695`. Direct reading of the archive's ten JSON payloads gives the banked prompt `2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b` with 1021 tokens in 10/10 payloads, no `banked_stream_sha` in 10/10, and `stream_bank_match=false` in 10/10. The probe source has `FACES = {"llama32-3b": {}}`, so its `banked_stream_sha` lookup supplies no value. The `c5958a8112...` prompt with 1022 tokens was read in box `/var/tmp/r4956/out-r4956-cancelled/unpacked-r1-wa/llama32-3b/llama32-3b-unprofiled.json`, not in the correction archive at 3797c799; it is not a measured cause of this archive's packed-logits difference. Direct comparison with `evidence/p13-1218/r242-repeat-control/banked-board.json` at `faces.llama32-3b` gives unpacked anchor matches in 5/5 processes and packed anchor matches in 0/5 processes. The available driver start `09:41:21Z` and correction-card cancellation `13:01:12Z` recompute to 11991 s, not 12274 s; the 283 s difference is unsupported. A fresh `GET /api/fleet/runs/4960` returned `ticket_not_visible_to_credential`; no primary cancellation row was read.
+4. FOLLOWS: YES for the named manifest fields and diffs. Read-only box `/var/tmp/r4956/r4960-launch-manifest.json` names llama.cpp build `f10ff3b` and `matched_wheel.libmlx_so_md5` `8f1f22252fe18a7e2eb4ee9416dc5497`; it has no separate wheel-file MD5 field. Its zero-code-diff note names launch head `014db58db0a5f6a09f41905e1b43116f18d16023`. The `def837d62b47c7724a214c6cce86abdec73148cd` to `014db58d` diff contains exactly three evidence-only files under `evidence/p13-1218/r4956`; the `014db58d` to `9840e100` diff contains exactly four `.r4960` harness files.
+
+## COPES FOUND
+
+- Wrong identifier in assertion 2: the supplied PR value is 32 characters and is not the full head returned by GitHub; the branch-ref reconciliation itself is current.
+- Mechanism story told as measurement / wrong source population in assertion 3: the 1022-token prompt belongs to run 4956, while the correction archive uses the frozen 1021-token prompt in 10/10 JSON payloads.
+- Stale/unsupported number: 12274 s does not follow from the available timestamps; 11991 s does.
+- Footnote doing the void's job: unpacked logits match in 5/5 processes, but packed logits match in 0/5 and `stream_bank_match` is false in 10/10; no all-arm byte-exact pass follows.
+- Overbroad identical-results wording: status classes match in 47/47 methods, but complete rows differ in 2/47.
+- Missing fresh test execution is a gap, not a new product regression: both local pytest attempts exited 1 before collection because system Python has no pytest; the banked targeted-test result remains FAIL.
+
+## REFUTED BY EXAMPLE
+
+The frozen `banked-board.json` exemplar at `faces.llama32-3b` contains prompt `2621dc4e...`/1021 tokens, stream_1 `6ae9e4d22c4670b9`, stream_8 `203d43225919e3bd`, and unpacked logits `11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369`; the unpacked correction processes reproduce the logits anchor in 5/5 processes. This refutes a claim that byte exactness is impossible, but does not clear the packed arm or the false stream flag. `RULING-4808-run-4948-driver-terminal-adjudication.md` independently requires a hold when exactness or gates fail despite complete driver counts. The frozen `llama-anchors-9070xt-1209.json` and `llama-mtp-anchors-9070xt-1214.json` files name llama.cpp `f10ff3b` performance references; they were not substituted for the R4960 exactness anchor, and no performance pass is inferred.
+
+## THE GAP
+
+No primary run-4960 cancellation row at `13:01:12Z` was read. The assertion's PR SHA is not the API head, and the current-prompt evidence comes from a different run. Fresh targeted tests could not collect locally; no fresh targeted-test or performance pass is claimed.
+
+## CHEAPEST NEXT TEST
+
+Correct the PR identifier and label the run-4956 prompt evidence separately. Then run the existing packed and unpacked custom runners with the frozen prompt and a supplied banked stream hash. Require both runner exits to be 0 and every byte-exact field, including `stream_bank_match`, to pass; any nonzero exit or false field keeps the hold. The expected current failure is packed exit 26 and `stream_bank_match=false`; a clean rerun would be new evidence, not a retrospective pass.
+
+## GATES
+
+gates: ruff check ✓ exit 0; All checks passed!
+gates: ruff format --check ✓ exit 0; 3717 files already formatted.
+gates: targeted tests ✗ banked custom runners exit 26 per arm; 47 methods/arm: 19 PASS + 2 SKIP + 26 FAIL = 47/arm; local packed and unpacked pytest attempts each exited 1 before collection because pytest is missing.
+
+## SCOPE
+
+PR #23 remains open and blocked at the API head `1aea7c32ca6caf222461c09082c18c3a3a0e1d02`. No pull request was opened, no CI was waited for, no worker was polled, and no inbox chat was sent. No merge, deploy, direct database edit, history rewrite, anchor, gate, answer-key, precision, hardware, board or vLLM change was made. Box was used read-only and was not pushed.
