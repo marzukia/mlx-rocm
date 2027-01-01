@@ -94,3 +94,7 @@ active-state gap is settled separately by a Jimmy/run-API read naming run 4956 a
 - DRY negative control for the new raw-count check: good archive counts were (windowA, battery raw,
   MTP) = (70, 70, 150). Removing one raw battery path deliberately produced (70, 69, 150), and the
   check detected it; bad-case control passed. This is a scratch check, not a repository test pass.
+
+## CURRENT READ — 2027-01-01 05:46Z
+
+The original BROKEN verdict is preserved above. Current reads supersede its mirror-ref and active-state findings: hosted and mirror candidate/r242-repeat-control both resolve 9729a99e8541b8e3f069bead205628e77714b429, and Jimmy run 4956 is independently active from def837d62b47c7724a214c6cce86abdec73148cd. Targeted tests did not execute because pytest is missing; no targeted-test pass is claimed. PR #23 remains blocked; no merge, deploy, database edit, history rewrite or vLLM change is authorized.
