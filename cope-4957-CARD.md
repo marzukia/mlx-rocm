@@ -50,8 +50,7 @@ A/B is not independently sourced.
    Entry 3373 records “Jimmy run 4956 active” from def837d62. The high-ROI brief at
    98c9ffe9:evidence/p13-1218/briefs/2026-12-29-high-roi-decode-work.md contains the quoted operator
    priorities and packed/full-width logits scope; it is unchanged at 9729a99e. Both frozen pin files
-   have identical blob IDs at 98c9ffe9, def837d62 and 9729a99e. However, 3373 is cloudy-authored
-   memory, not a Jimmy/run-API source read in this run, so actual active state is cannot tell. The specific A/B remains cloudy's proposal, not an operator gate, as excluded in the brief.
+   have identical blob IDs at 98c9ffe9, def837d62 and 9729a99e. However, 3373 is cloudy-authored memory, not a Jimmy/run-API source read in this run, so actual active state is cannot tell. The specific A/B remains cloudy's proposal, not an operator gate, as excluded in the brief.
 
 ## COPES FOUND
 
@@ -66,8 +65,7 @@ A/B is not independently sourced.
 ## REFUTED BY EXAMPLE
 
 RULING-4808 and the known-good 98c9ffe9/def837d62 exemplar refute any stronger interpretation that
-zero raw regressions is a performance pass: RULING-4808 holds a completed run when exactness/stream
-controls fail. R4955's own NO PERFORMANCE CLAIM survives because it does not make that stronger
+zero raw regressions is a performance pass: RULING-4808 holds a completed run when exactness/stream controls fail. R4955's own NO PERFORMANCE CLAIM survives because it does not make that stronger
 claim. The known-good-to-code-head diff contains only the two r4948 evidence/test files; qmm.hip and
 both frozen pin files are unchanged.
 
