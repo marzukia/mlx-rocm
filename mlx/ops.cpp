@@ -4783,8 +4783,12 @@ array quantized_matmul(
   }
   std::vector<array> inputs;
   if (qmode == QuantizationMode::Affine) {
-    inputs = {
-        astype(x, dtype), w, astype(scales, dtype), astype(*biases, dtype)};
+    // C13 parity: keep scales/biases in their original dtype (the dequantize
+    // op computes the dequantized weight in the original scales dtype, then
+    // casts to the output dtype). Upcasting them to the promoted dtype would
+    // change the per-element dequantization (bf16 vs f32 rounding) and break
+    // bit-exactness with the dequant reference.
+    inputs = {astype(x, dtype), w, scales, *biases};
   } else {
     inputs = {x, w, scales};
   }

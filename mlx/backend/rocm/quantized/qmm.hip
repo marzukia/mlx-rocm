@@ -21,6 +21,7 @@
 #include <rocblas/rocblas.h>
 #include <algorithm>
 #include <numeric>
+#include <type_traits>
 // rocWMMA is only supported on CDNA (gfx9xx) and RDNA 3+ (gfx11xx, gfx12xx).
 // Guard the include so it doesn't trigger static_assert on RDNA 1/2 (gfx10xx).
 // During host compilation __HIP_DEVICE_COMPILE__ is 0 so rocwmma defines
@@ -3667,41 +3668,69 @@ __global__ void __launch_bounds__(1024) qmv_wide_kernel(
   const ScaleT* bcr = has_bias ? (biases + static_cast<size_t>(col) * ng) : nullptr;
   const T* xr = x + static_cast<size_t>(row) * K;
   float acc = 0.0f;
-  for (int k = lane * WPER; k < K; k += 32 * WPER) {
-    int g = k / GROUP_SIZE;
-    float s = load_scale_value<ScaleT, GROUP_SIZE, true>(scr[g]);
-    float b = has_bias ? static_cast<float>(bcr[g]) : 0.0f;
-    uint4 wv = *reinterpret_cast<const uint4*>(&wr[(k * BITS) / 8]);
-    const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
-    float la = 0.0f, lx = 0.0f;
-    if constexpr (BITS == 4) {
+  if constexpr (std::is_same_v<T, float>) {
+    // f32 parity mode (C13 exactness): bit-exact vs the dequant GEMM class
+    // (the f32 reference). Per-element f32 dequant in the dequantize-op form
+    // (scale*q + bias), the GEMV accumulation order (n_per_thread chunk, 32
+    // * n_per_thread stride), then the same warp tree reduction. The group
+    // -scaled form above is not bit-exact with the dequant reference (the
+    // 0.099 max-ulp class), so the f32 path uses the exact form. bf16/f16
+    // x keep the group-scaled form (the stream-pinned behavior).
+    int npt = (K % 512 == 0) ? 16 : (K % 256 == 0) ? 8
+              : (K % 128 == 0) ? 4 : (K % 64 == 0) ? 2 : 1;
+    for (int k = npt * lane; k < K; k += 32 * npt) {
 #pragma unroll
-      for (int q = 0; q < 4; ++q) {
-        uint32_t wd = wp[q];
-        int kb = k + q * 8;
-#pragma unroll
-        for (int j = 0; j < 8; ++j) {
-          float xv = static_cast<float>(xr[kb + j]);
-          la += xv * static_cast<float>((wd >> (4 * j)) & 0xF);
-          if (has_bias)
-            lx += xv;
+      for (int j = 0; j < npt; ++j) {
+        int ki = k + j;
+        int g = ki / GROUP_SIZE;
+        float s = load_scale_value<ScaleT, GROUP_SIZE, true>(scr[g]);
+        float b = has_bias ? static_cast<float>(bcr[g]) : 0.0f;
+        float q;
+        if constexpr (BITS == 4) {
+          q = static_cast<float>((wr[ki / 2] >> (4 * (ki & 1))) & 0xF);
+        } else {
+          q = static_cast<float>(wr[ki]);
         }
-      }
-    } else {
-#pragma unroll
-      for (int q = 0; q < 4; ++q) {
-        uint32_t wd = wp[q];
-        int kb = k + q * 4;
-#pragma unroll
-        for (int j = 0; j < 4; ++j) {
-          float xv = static_cast<float>(xr[kb + j]);
-          la += xv * static_cast<float>((wd >> (8 * j)) & 0xFF);
-          if (has_bias)
-            lx += xv;
-        }
+        acc += static_cast<float>(xr[ki]) * (s * q + b);
       }
     }
-    acc += s * la + b * lx;
+  } else {
+    for (int k = lane * WPER; k < K; k += 32 * WPER) {
+      int g = k / GROUP_SIZE;
+      float s = load_scale_value<ScaleT, GROUP_SIZE, true>(scr[g]);
+      float b = has_bias ? static_cast<float>(bcr[g]) : 0.0f;
+      uint4 wv = *reinterpret_cast<const uint4*>(&wr[(k * BITS) / 8]);
+      const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
+      float la = 0.0f, lx = 0.0f;
+      if constexpr (BITS == 4) {
+#pragma unroll
+        for (int q = 0; q < 4; ++q) {
+          uint32_t wd = wp[q];
+          int kb = k + q * 8;
+#pragma unroll
+          for (int j = 0; j < 8; ++j) {
+            float xv = static_cast<float>(xr[kb + j]);
+            la += xv * static_cast<float>((wd >> (4 * j)) & 0xF);
+            if (has_bias)
+              lx += xv;
+          }
+        }
+      } else {
+#pragma unroll
+        for (int q = 0; q < 4; ++q) {
+          uint32_t wd = wp[q];
+          int kb = k + q * 4;
+#pragma unroll
+          for (int j = 0; j < 4; ++j) {
+            float xv = static_cast<float>(xr[kb + j]);
+            la += xv * static_cast<float>((wd >> (8 * j)) & 0xFF);
+            if (has_bias)
+              lx += xv;
+          }
+        }
+      }
+      acc += s * la + b * lx;
+    }
   }
 #pragma unroll
   for (int o = 16; o > 0; o >>= 1)
