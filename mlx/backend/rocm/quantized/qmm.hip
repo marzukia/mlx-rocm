@@ -4899,8 +4899,17 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(__half, __half, 4); }
       else { LAUNCH_QMV_WIDE_GS(__half, __half, 8); }
     } else if (x.dtype() == float32) {
-      if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(float, float, 4); }
-      else { LAUNCH_QMV_WIDE_GS(float, float, 8); }
+      // Keep ScaleT aligned with the original scales/biases dtype.
+      if (scales.dtype() == float32) {
+        if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(float, float, 4); }
+        else { LAUNCH_QMV_WIDE_GS(float, float, 8); }
+      } else if (scales.dtype() == bfloat16) {
+        if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(float, hip_bfloat16, 4); }
+        else { LAUNCH_QMV_WIDE_GS(float, hip_bfloat16, 8); }
+      } else {
+        if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(float, __half, 4); }
+        else { LAUNCH_QMV_WIDE_GS(float, __half, 8); }
+      }
     }
 #undef LAUNCH_QMV_WIDE_GS
 #undef LAUNCH_QMV_WIDE
