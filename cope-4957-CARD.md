@@ -46,8 +46,7 @@ A/B is not independently sourced.
 4. FOLLOWS: CANNOT TELL for the active state (the order itself follows). GET
    /api/fleet/memory/mlx-rocm returned entries 3370 and 3373. Entry 3370 records the next-lever order:
    matched-build packed-versus-unpacked logits A/B from def837d62, only
-   MLX_ROCM_PACKED_WORD_OUTPUT toggled, frozen pins, 70/70/150 battery and hosted+mirror evidence.
-   Entry 3373 records “Jimmy run 4956 active” from def837d62. The high-ROI brief at
+   MLX_ROCM_PACKED_WORD_OUTPUT toggled, frozen pins, 70/70/150 battery and hosted+mirror evidence. Entry 3373 records “Jimmy run 4956 active” from def837d62. The high-ROI brief at
    98c9ffe9:evidence/p13-1218/briefs/2026-12-29-high-roi-decode-work.md contains the quoted operator
    priorities and packed/full-width logits scope; it is unchanged at 9729a99e. Both frozen pin files
    have identical blob IDs at 98c9ffe9, def837d62 and 9729a99e. However, 3373 is cloudy-authored memory, not a Jimmy/run-API source read in this run, so actual active state is cannot tell. The specific A/B remains cloudy's proposal, not an operator gate, as excluded in the brief.
@@ -59,20 +58,17 @@ A/B is not independently sourced.
 - Unsourced status and self-sourced active state: assertion 4's “run 4956 active” is only in cloudy's
   own memory entry 3373; the named high-ROI brief proves the operator priorities, not the run state.
 - No footnote-clearing of the exactness failures was found: the card expressly makes NO PERFORMANCE
-  CLAIM and keeps the banked logits/llama32 prompt mismatches under RULING-4808. The raw regressions
-  are independently resolved, not renamed as a follow-up.
+  CLAIM and keeps the banked logits/llama32 prompt mismatches under RULING-4808. The raw regressions are independently resolved, not renamed as a follow-up.
 
 ## REFUTED BY EXAMPLE
 
-RULING-4808 and the known-good 98c9ffe9/def837d62 exemplar refute any stronger interpretation that
-zero raw regressions is a performance pass: RULING-4808 holds a completed run when exactness/stream controls fail. R4955's own NO PERFORMANCE CLAIM survives because it does not make that stronger
+RULING-4808 and the known-good 98c9ffe9/def837d62 exemplar refute any stronger interpretation that zero raw regressions is a performance pass: RULING-4808 holds a completed run when exactness/stream controls fail. R4955's own NO PERFORMANCE CLAIM survives because it does not make that stronger
 claim. The known-good-to-code-head diff contains only the two r4948 evidence/test files; qmm.hip and
 both frozen pin files are unchanged.
 
 ## THE GAP
 
-The mirror record branch has not been advanced to the audited record head. Actual run-4956 active
-state also lacks an independent doer/run source in this audit. The payload does not contain separate
+The mirror record branch has not been advanced to the audited record head. Actual run-4956 active state also lacks an independent doer/run source in this audit. The payload does not contain separate
 ruff, CI or targeted-test logs; this audit runs the required gates rather than treating the terminal
 card's summary as proof.
 
