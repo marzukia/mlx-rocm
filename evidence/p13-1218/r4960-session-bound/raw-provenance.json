@@ -1,0 +1,34 @@
+{
+  "code_head": "458bc6fc94dde22b4387564e619ea10ec0c80054",
+  "wheel_md5": "d0d21322e66f56b01fa518a46b32f8e4",
+  "frozen_prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
+  "reference": {
+    "role": "mixed Q4_1 earlier-layer diagnostic",
+    "sha256": "ec73931cfe7852fd96989c480e4f5587481ff4b4f911fdc13c675e1aa3e35821",
+    "path": "reference/reference-logits.f32.bin"
+  },
+  "arms": {
+    "processes_per_arm": 5,
+    "raw_payloads": "arms/packed-r*/logits.bin and arms/unpacked-r*/logits.bin",
+    "summary": "arms/summary.json",
+    "all_prompt_token_stream_validity_gates_pass": true,
+    "matches_mixed_reference": {
+      "packed": 0,
+      "unpacked": 0
+    }
+  },
+  "pytest": {
+    "fingerprint": "pytest/session-fingerprint.json",
+    "raw_runner_exit_code": "pytest/raw-runner-exit-code",
+    "summary": "pytest/summary.json",
+    "tests": 47,
+    "runner_rc": 27
+  },
+  "preserved_failures": [
+    "NO_WIDE route-control failures remain in the prior evidence archive",
+    "preflight-missing failures remain in the prior evidence archive",
+    "decode remains below 80 percent"
+  ],
+  "product_code_change": "none",
+  "merge_or_deploy": "none"
+}
