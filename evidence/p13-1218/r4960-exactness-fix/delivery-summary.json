@@ -1,0 +1,77 @@
+{
+  "code_branch": "candidate/r4960-packed-route-python-fix",
+  "code_head": "458bc6fc94dde22b4387564e619ea10ec0c80054",
+  "cpu_gates": {
+    "pre_commit_rc": 0,
+    "ruff_check_rc": 0,
+    "ruff_format_rc": 0
+  },
+  "decode_gate": "FAIL in prior terminal review; no new decode measurement claimed",
+  "performance_pass": false,
+  "postfix_ab": {
+    "all_gates_pass": true,
+    "banked_reference_sha256": "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369",
+    "both_equal_banked_reference": true,
+    "external_reference_matches": false,
+    "packed_equals_unpacked": true
+  },
+  "pr": "#23 unchanged; no merge or deploy",
+  "pytest": {
+    "collection_error": 1,
+    "fail": 20,
+    "failures_errors_timeouts": 27,
+    "gate": "FAIL",
+    "missing_entry": "test_shape",
+    "other_error": 1,
+    "pass": 18,
+    "runner_rc": 27,
+    "script_entries": 47,
+    "skip": 2,
+    "timeout": 5,
+    "valid_pytest_nodes": 46
+  },
+  "raw_archive": {
+    "handle": "r4960-exactness-fix-raw.tar.gz",
+    "md5": "cdb6605a439166349883a0886bf673a5",
+    "sha256": "6212af6c0abe0cfb3a5a65eb684f9ef02c5c54c127d5cfd72b17f93f962fb472"
+  },
+  "record_base": "82600f5c13c62fee0bca57fcb4088ceb76592422",
+  "reference": {
+    "exact_frozen_ids": true,
+    "external_logits_sha256": "51f7b0029908300036173ba383433d46ee41514b79bb8a2d418665d17b102efd",
+    "matches_banked_packed": false,
+    "matches_banked_unpacked": false,
+    "prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
+    "prompt_tokens": 1021
+  },
+  "route_controls": {
+    "packed": {
+      "logits_sha256": [
+        "18baa846ecce826b4fbf4ecc80e09a7dafd1c96d92bcbdd3ac578238b4248035"
+      ],
+      "processes": 5,
+      "steady_repetitions": 5,
+      "steady_wall_spread_ms": 2.016246784478426,
+      "stream_bank_match": true
+    },
+    "packed_nowide": {
+      "logits_sha256": [
+        "95558825c834519fd320c52bb9075261ffe8a1e53979c690ae2358f4768b3d74"
+      ],
+      "processes": 5,
+      "steady_repetitions": 5,
+      "steady_wall_spread_ms": 2.51941941678524,
+      "stream_bank_match": false
+    },
+    "unpacked": {
+      "logits_sha256": [
+        "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369"
+      ],
+      "processes": 5,
+      "steady_repetitions": 5,
+      "steady_wall_spread_ms": 1.551767811179161,
+      "stream_bank_match": true
+    }
+  },
+  "verdict": "HOLD"
+}

@@ -1,0 +1,31 @@
+{
+  "base_head": "694dea533dadbf85f78741a58a9a1698efb0a610",
+  "build_log_sha256": "38369c1b4d43a9e4b0863280a978a6fed123628bd1b620925b5132f663e00dd9",
+  "build_rc": 0,
+  "cmake_flags": "-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm",
+  "core_shared_object": "<HOME>/.venvs/mlx-rocm-r4960-python-fix/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+  "core_shared_object_md5": "d0d21322e66f56b01fa518a46b32f8e4",
+  "core_shared_object_sha256": "26c5e5a2a0498079203b125d6b30090f4c2ab5c8564dd08fa87a35df083f850f",
+  "diff_files": [
+    "harness/f32_logits.py"
+  ],
+  "native_code_change": false,
+  "preflight_symbol_check": {
+    "float_qmv_symbol_count": 12,
+    "float_qmv_symbol_sample": [
+      "00000000082d9088 V void mlx::core::rocm::qmv_wide_kernel<float, float, 128, 4>(float const*, unsigned char const*, float const*, float const*, float*, int, int, int, bool)",
+      "00000000082d90a0 V void mlx::core::rocm::qmv_wide_kernel<float, float, 128, 8>(float const*, unsigned char const*, float const*, float const*, float*, int, int, int, bool)"
+    ],
+    "quantized_matmul_eval_gpu_symbol_count": 215
+  },
+  "python": "<HOME>/.venvs/mlx-rocm-r4960-python-fix/bin/python",
+  "python_change": "harness/f32_logits.py",
+  "reference_probe": {
+    "llama_cpp_build": "f10ff3b",
+    "original_debug_md5": "0f8ed45a1eb811708d3aef2363677ecb",
+    "scratch_change": "enable special-token parsing in the debug probe only",
+    "scratch_debug_md5": "7fef199d5923d3981cdb379eb769b90c"
+  },
+  "tree_head": "458bc6fc94dde22b4387564e619ea10ec0c80054",
+  "wheel_version": "0.32.3.dev20270101+458bc6fc"
+}
