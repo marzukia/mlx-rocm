@@ -58,7 +58,7 @@ def main():
         raise RuntimeError(f"cannot load probe: {probe_path}")
     probe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(probe)
-    probe.FACES.setdefault("llama32-3b", {})["banked_stream_sha"] = "203d43225919e3bd"
+    probe.FACES.setdefault("llama32-3b", {})["banked_stream_sha"] = "6ae9e4d22c4670b9"
     probe.FACES["llama32-3b"]["prompt_tokens"] = 1021
     sys.argv[0] = str(probe_path)
     if payload is None:
