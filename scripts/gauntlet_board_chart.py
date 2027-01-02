@@ -64,15 +64,13 @@ SUBTITLE = (
 FOOTER = [
     "Bar = percent of the llama.cpp reference anchor (0 to 160 scale, black tick = 100). Colour: red under 80, yellow 80 to 95, green 95 or above.",
     "Gate: n/10 - seven faces AND the three MTP legs. A chart with fewer rows is not a pass; the checker refuses to render it.",
-    "Generation: every face below your 80 line, 46.6 to 79.2. Prompt: 90.5 to 167.3, seven of seven above it (those rows are marked un-graded).",
-    "MTP legs are the last measured set: 57 per cent BELOW plain generation on our side (31.10 against 72.91); the reference gains 32.9 per cent.",
-    "MTP prompt bars are derived: reference draft acceptance times the anchor prompt rate - no current MTP measurement exists.",
+    "Decode and AR prefill: packed diagnostic analysis, 2027-01-01 12:34:22Z; values recomputed from median walls. No performance pass is claimed.",
+    "MTP decode: packed diagnostic medians. MTP prefill bars are derived from banked MTP anchors; no current MTP prefill measurement exists.",
+    "External reference exactness remains failed; no board performance pass is claimed.",
 ]
 if _mixed:
     FOOTER.append(
-        "Mixed builds, declared: generation rows come from {}, prompt rows from {}. No prompt reading exists on the generation binary.".format(
-            MAN["rows"][0]["generation_wheel"][:14], MAN["rows"][0]["prompt_wheel"][:14]
-        )
+        "Mixed builds, declared: diagnostic and reference rows use different binaries; no prompt reading exists on the generation binary."
     )
 FOOTER.append(
     "Rendered only after the manifest gate passed - scripts/board_manifest_check.py, %d/%d rows."  # noqa: UP031
