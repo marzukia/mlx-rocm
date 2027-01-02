@@ -1,0 +1,48 @@
+{
+  "arm_payload_sha256": "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369",
+  "arm_vs_full_f32": {
+    "arm_argmax": 2028,
+    "elements": 128256,
+    "exact_elements": 2,
+    "max_absolute_difference": 0.06470155715942383,
+    "mean_absolute_difference": 0.013304613530635834,
+    "reference_argmax": 2028,
+    "rms_difference": 0.015681160613894463,
+    "top_five_token_ids_match": true
+  },
+  "conclusion": "The packed toggle fix is byte-exact against the unpacked arm. The raw bytes establish an external mismatch; no numerical mechanism is claimed.",
+  "controls": {
+    "base_packed_sha256": "18baa846ecce826b4fbf4ecc80e09a7dafd1c96d92bcbdd3ac578238b4248035",
+    "base_unpacked_sha256": "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369",
+    "candidate_packed_sha256": "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369",
+    "candidate_unpacked_sha256": "11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369"
+  },
+  "current_full_dequant_failure": {
+    "complete": false,
+    "error": "RuntimeError: [malloc_async] Unable to allocate 12533760 bytes (HBM full after cache reclaim).",
+    "raw_exit_code": 2,
+    "valid": false
+  },
+  "frozen_prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
+  "full_f32_reference_sha256": "51f7b0029908300036173ba383433d46ee41514b79bb8a2d418665d17b102efd",
+  "mixed_q4_1_reference": {
+    "arm_argmax": 2028,
+    "mean_absolute_difference_from_arm": 4.59788703918457,
+    "mixed_reference_argmax": 43813,
+    "note": "Not like-for-like: earlier layers use Q4_1 rather than the MLX Q4 weights.",
+    "payload_sha256": "ec73931cfe7852fd96989c480e4f5587481ff4b4f911fdc13c675e1aa3e35821"
+  },
+  "prior_full_dequant_mlx_vs_reference": {
+    "code_head": "694dea533dadbf85f78741a58a9a1698efb0a610",
+    "exact_elements": 0,
+    "max_absolute_difference": 0.0704653263092041,
+    "mean_absolute_difference": 0.020085280761122704,
+    "note": "Prior-code diagnostic only. The current-code dequantized control failed with HBM exhaustion and is preserved separately.",
+    "payload_sha256": "20ebb5811f4571d271e275a5a905927b9e43cd84fd327b4884403b85428ce03f",
+    "rms_difference": 0.02211916074156761
+  },
+  "q4_1_conversion_spot_checks": {
+    "maximum_absolute_error": 0.000244140625,
+    "note": "Embedding, attention, MLP, and final-layer tensor checks showed small conversion errors; the mixed reference mismatch is not explained by the added output head, which is byte-identical to the full-f32 embedding."
+  }
+}
