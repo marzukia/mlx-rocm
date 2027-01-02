@@ -6,7 +6,7 @@
 
 - Base record: `432cc9044bdefa070d8c3e0bfe7e51997b6e6b12`. Hosted GitHub and `/srv/fleetwork/mlx-rocm.git` `ls-remote` both resolve the record and the comparison refs.
 - Candidate: `c3b59f3e41380f4197f0df079bae2b6d766290e2`; rollback: `def837d62b47c7724a214c6cce86abdec73148cd`. Their merge-base with the record is `98c9ffe9a8ee72c5e84d4222e80a9a2961b6aa9a`; neither comparison commit is an ancestor of the record. The reviewed C++ blobs are identical at all three commits. Only `harness/f32_logits.py` has a different blob at the candidate.
-- Reference checkout was verified with `ssh -o BatchMode=yes andryo@100.78.68.72`: head `9ad28c31f576d14d681ab4880dea4d61ad112af1`, origin `https://github.com/ggml-org/llama.cpp`.
+- Reference checkout was verified with `<REFERENCE_SSH_COMMAND>`: head `9ad28c31f576d14d681ab4880dea4d61ad112af1`, origin `https://github.com/ggml-org/llama.cpp`.
 - Runs 4978 and 4979 remain `VOID-WITH-RERUN`: both ended on `budget-tokens`, with no cards or gates. The approved continuation is the operator's no-token-limit order (`msgId 1588756648669749281`), banked at the base record. Requested scope is `token_budget=null`, `memory_max=12G`; this review did not execute that run.
 - The auto-attached fleet memory view was not used as performance evidence. The full `MAPPING.md` was not read. Only filtered `MAPPING.csv` rows and bounded source excerpts were used.
 
