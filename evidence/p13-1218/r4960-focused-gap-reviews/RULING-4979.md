@@ -17,3 +17,9 @@ Piboy fleet messages `17470` and `17471` and hall-monitor issue `#1380` comments
 Preserve both original run rows, both salvage refs, and both worktrees. Obtain the operator deviation before another launch. The reference checkout was verified this turn on the measurement box at head `9ad28c31f576d14d681ab4880dea4d61ad112af1`, with origin `github.com/ggml-org/llama.cpp`; the concrete checkout path is retained in the private run records and is not reproduced in this public ruling. This is a source-location check, not a new measurement.
 
 A fresh review must use the explicit reference checkout, a narrower source set, and an explicitly approved token budget. No silent retry, direct database edit, deploy, remote-history rewrite, anchor, gate, answer-key, or vLLM change is authorized.
+
+## Run 4982 salvage continuation record
+
+- Branch: `review/r4982-structural-path-map`, created from record `4a1043ff15fb2b4f7fbd5b12633de1fa06aab9a4`; salvage `fleetwork-salvage/4979` remains preserved.
+- Card: [R4982 structural path map](https://github.com/marzukia/mlx-rocm/blob/72c4c888e46b7f6e16cc109cdeead33abf22d8fc/evidence/p13-1218/r4960-focused-gap-reviews/R4982-STRUCTURAL-PATH-MAP-CARD.md) (card commit `72c4c888e46b7f6e16cc109cdeead33abf22d8fc`).
+- Result: source-level structural hypotheses only; no new decode measurement. Gates are NOT RUN because no Python file changed.
