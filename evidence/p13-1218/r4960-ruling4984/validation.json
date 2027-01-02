@@ -1,0 +1,2061 @@
+{
+  "build": {
+    "gate_pass": true,
+    "provenance": {
+      "build_log": "<TMP>/r4960-rollback-a6840962-build.log",
+      "build_log_sha256": "c401d6fd751933ad97e06d3ede2e765d395bba4d334c00202bdf65c07cecf372",
+      "libmlx": "<HOME>/.venvs/mlx-rocm-rollback-a6840962/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+      "libmlx_md5": "506556904a2537e8fb4afb80292e1001",
+      "libmlx_sha256": "8f200bd36a58b2fd509237029e20b9d4d0984b0a611aa43b0c4cb2bf6f0a8611",
+      "marker_created_utc": "2027-01-02T16:23:25.892440+00:00",
+      "repo": "<TMP>/r4960-rollback-a6840962",
+      "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+      "smoke_import_evidence": "kernel ok, sum: 0",
+      "status": "artifacts_verified",
+      "wheel": "<HOME>/.cache/uv/sdists-v11/path/219bf9e0d8bc9dcf/Ac3T3y1fToguRQLP/mlx-0.32.3.dev20270102+a6840962-cp314-cp314-linux_x86_64.whl",
+      "wheel_md5": "cec04152ad09318362ffa99c7b1417ac",
+      "wheel_sha256": "9bb8399959d7cd774dc8d0f4f2c7ec856e59e1301e23a2dd358ee430da71ce99"
+    }
+  },
+  "expected": {
+    "anchors_tok_s": {
+      "1": 169.01,
+      "2": 175.81,
+      "3": 183.16
+    },
+    "candidate": {
+      "head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+      "libmlx_md5": "903a30c12435f2aa9b9bfa124580191a",
+      "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+    },
+    "mtp_prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+    "mtp_prompt_tokens": 1005,
+    "performance_threshold_percent": 80,
+    "rollback": {
+      "head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+      "libmlx_md5": "506556904a2537e8fb4afb80292e1001",
+      "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+    }
+  },
+  "external_reference_gate": {
+    "gate_pass": false,
+    "prior_validation": "<TMP>/r4960-erratum4974-validation.json",
+    "status": "prior banked evidence; no new external reference run in this lever"
+  },
+  "failed_attempts": [
+    {
+      "note": "Preserved failed bfloat16 capture attempt. NumPy could not buffer final_logits directly; the capture driver was corrected to convert through Python floats.",
+      "root": "<TMP>/r4960-ruling4984-lever-failed-bfloat16-20270102T162510Z",
+      "run_directories": 4
+    }
+  ],
+  "generated_utc": "2027-01-02T16:41:18.378530+00:00",
+  "lever_mtp": {
+    "all_gates_pass": true,
+    "arms": {
+      "candidate": {
+        "1": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 43.466708233966045,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 25.718423900340838,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a"
+          ],
+          "unique_stream_hashes": [
+            "8023a2dc0ccf6d2c"
+          ]
+        },
+        "2": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 39.89112299126588,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 22.689905574919447,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a"
+          ],
+          "unique_stream_hashes": [
+            "8023a2dc0ccf6d2c"
+          ]
+        },
+        "3": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 36.82294466105722,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 20.104250197126678,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a"
+          ],
+          "unique_stream_hashes": [
+            "8023a2dc0ccf6d2c"
+          ]
+        }
+      },
+      "rollback": {
+        "1": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 31.037264050396377,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 18.36415836364498,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74"
+          ],
+          "unique_stream_hashes": [
+            "b673b49dc0c5f7c5"
+          ]
+        },
+        "2": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 22.76600610026408,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 12.949209999581411,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74"
+          ],
+          "unique_stream_hashes": [
+            "b673b49dc0c5f7c5"
+          ]
+        },
+        "3": {
+          "above_80_percent": false,
+          "all_gates_pass": true,
+          "distinct_processes": true,
+          "distinct_raw_payload_inodes": 5,
+          "median_decode_tok_s": 18.0564324883115,
+          "median_draft_acceptance": 0.0,
+          "percent_of_banked_anchor": 9.858283734609904,
+          "processes": 5,
+          "unique_raw_logits_hashes": [
+            "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74"
+          ],
+          "unique_stream_hashes": [
+            "b673b49dc0c5f7c5"
+          ]
+        }
+      }
+    },
+    "direct_arm_byte_exact_gate_pass": false,
+    "direct_arm_comparisons": [
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k1-run1",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 1,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k1-run1",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 1,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k1-run2",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 1,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k1-run2",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 2,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k1-run3",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 1,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k1-run3",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 3,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k1-run4",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 1,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k1-run4",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 4,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k1-run5",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 1,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k1-run5",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 5,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k2-run1",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 2,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k2-run1",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 1,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k2-run2",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 2,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k2-run2",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 2,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k2-run3",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 2,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k2-run3",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 3,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k2-run4",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 2,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k2-run4",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 4,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k2-run5",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 2,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k2-run5",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 5,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k3-run1",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 3,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k3-run1",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 1,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k3-run2",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 3,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k3-run2",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 2,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k3-run3",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 3,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k3-run3",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 3,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k3-run4",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 3,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k3-run4",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 4,
+        "unequal_elements": 248069
+      },
+      {
+        "byte_exact": false,
+        "candidate_directory": "candidate-k3-run5",
+        "candidate_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "elements": 248320,
+        "exact_elements": 251,
+        "k": 3,
+        "length_mismatch": false,
+        "rollback_directory": "rollback-k3-run5",
+        "rollback_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "run": 5,
+        "unequal_elements": 248069
+      }
+    ],
+    "expected_rotation": [
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 1
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 1
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 2
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 2
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 3
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 3
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 4
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 4
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 5
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 5
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 5
+      }
+    ],
+    "observed_rotation": [
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 1
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 1
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 1
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 2
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 2
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 2
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 3
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 3
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 3
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 4
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 4
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 4
+      },
+      {
+        "arm": "rollback",
+        "k": 1,
+        "round": 5
+      },
+      {
+        "arm": "rollback",
+        "k": 2,
+        "round": 5
+      },
+      {
+        "arm": "rollback",
+        "k": 3,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 1,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 2,
+        "round": 5
+      },
+      {
+        "arm": "candidate",
+        "k": 3,
+        "round": 5
+      }
+    ],
+    "processes": 30,
+    "rotated_order_valid": true,
+    "rows": [
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 43.47488933017409,
+        "directory": "candidate-k1-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 1,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 43.440095853844475,
+        "directory": "candidate-k1-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 2,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 43.466708233966045,
+        "directory": "candidate-k1-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 3,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 43.51589920907648,
+        "directory": "candidate-k1-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 4,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 43.45656756607474,
+        "directory": "candidate-k1-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 5,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 39.87486532255211,
+        "directory": "candidate-k2-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 1,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 39.90903783033475,
+        "directory": "candidate-k2-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 2,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 39.9257319627134,
+        "directory": "candidate-k2-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 3,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 39.89112299126588,
+        "directory": "candidate-k2-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 4,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 39.85740985722722,
+        "directory": "candidate-k2-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 5,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 36.84716360069649,
+        "directory": "candidate-k3-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 1,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 36.81292622737494,
+        "directory": "candidate-k3-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 2,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 36.82294466105722,
+        "directory": "candidate-k3-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 3,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 36.80590331264526,
+        "directory": "candidate-k3-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 4,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "candidate",
+        "decode_tok_s": 36.84090740999028,
+        "directory": "candidate-k3-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "903a30c12435f2aa9b9bfa124580191a",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "9c50e857ad3e4d5fb0c8d90f7cfe41c423c977f75d407da9643d489df846792a",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "a245289d3e9ac7979c9c1eb7983944089deaad6cd52dad67dade9a6a322f66c0",
+        "repo_head": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+        "run": 5,
+        "stream_sha": "8023a2dc0ccf6d2c",
+        "stream_sha256": "8023a2dc0ccf6d2cc21269e8125de88d80eca07e0eb1dc4aeabaeb0357adf120",
+        "wheel_md5": "e14f0ba5be98de041fff43702445239b"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 31.33921882570916,
+        "directory": "rollback-k1-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 1,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 31.037264050396377,
+        "directory": "rollback-k1-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 2,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 25.157363568226845,
+        "directory": "rollback-k1-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 3,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 25.141178014228007,
+        "directory": "rollback-k1-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 4,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 31.328717147177336,
+        "directory": "rollback-k1-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 256,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 1,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 5,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 22.76600610026408,
+        "directory": "rollback-k2-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 1,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 17.092646338502107,
+        "directory": "rollback-k2-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 2,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 20.02569291106349,
+        "directory": "rollback-k2-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 3,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 22.941267937090778,
+        "directory": "rollback-k2-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 4,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 22.919073635393268,
+        "directory": "rollback-k2-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 512,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 2,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 5,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 18.0564324883115,
+        "directory": "rollback-k3-run1",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 1,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 12.931404713001264,
+        "directory": "rollback-k3-run2",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 2,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 18.514792219037773,
+        "directory": "rollback-k3-run3",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 3,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 12.922917758167284,
+        "directory": "rollback-k3-run4",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 4,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      },
+      {
+        "all_gates": true,
+        "arm": "rollback",
+        "decode_tok_s": 18.219373794192848,
+        "directory": "rollback-k3-run5",
+        "draft_acceptance": 0.0,
+        "draft_accepted": 0,
+        "draft_generated": 768,
+        "gates": {
+          "draft_acceptance": true,
+          "libmlx_fingerprint": true,
+          "prompt_token_gate": true,
+          "raw_exit_code_zero": true,
+          "raw_logits_hash": true,
+          "raw_stream_hash": true,
+          "repo_fingerprint": true,
+          "result_json_ok": true,
+          "wheel_fingerprint": true
+        },
+        "k": 3,
+        "libmlx_so_md5": "506556904a2537e8fb4afb80292e1001",
+        "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+        "prompt_tokens": 1005,
+        "raw_exit_code": 0,
+        "raw_logits_bytes": 993280,
+        "raw_logits_sha256": "c32f9bb13874138b1dac417ad105dc8444d2ebe532421c0b79d84d29114bab74",
+        "raw_stream_token_bytes": 1028,
+        "raw_stream_tokens_sha256": "ebc2b8957ec6f13688c08dc36704477271d644cb33ed5d0845ec4aa164f3e5ab",
+        "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+        "run": 5,
+        "stream_sha": "b673b49dc0c5f7c5",
+        "stream_sha256": "b673b49dc0c5f7c5dd1705bd533f2ead4541bccdb03845f96caefdb2fe1c3fb2",
+        "wheel_md5": "cec04152ad09318362ffa99c7b1417ac"
+      }
+    ]
+  },
+  "observed_repo_heads": {
+    "candidate": "c3b59f3e41380f4197f0df079bae2b6d766290e2",
+    "rollback": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55"
+  },
+  "performance_gate_pass": false,
+  "pr_23": {
+    "blocked": true,
+    "deploy": false,
+    "merge": false
+  },
+  "pytest": {
+    "fingerprint": {
+      "core_shared_object": "<HOME>/.venvs/mlx-rocm-rollback-a6840962/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+      "core_shared_object_md5": "506556904a2537e8fb4afb80292e1001",
+      "core_shared_object_sha256": "8f200bd36a58b2fd509237029e20b9d4d0984b0a611aa43b0c4cb2bf6f0a8611",
+      "pytest_version": "9.2.0",
+      "pytest_wrapper": "<TMP>/pytest_with_mlx_exit_clear.py",
+      "python": "<HOME>/.venvs/mlx-rocm-rollback-a6840962/bin/python",
+      "repo": "<TMP>/r4960-rollback-a6840962",
+      "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+      "session_start_utc": "2027-01-02T16:37:21.065030+00:00",
+      "test_count": 46,
+      "timeout_seconds": 120,
+      "tree_dirty": "",
+      "wheel_version": "0.32.3.dev20270102+a6840962"
+    },
+    "fingerprint_gate_pass": true,
+    "gate_pass": false,
+    "independent_wait_match": true,
+    "os_wait": {
+      "command": "PYTEST_OUT=<OUT> timeout 1200 python3 <TMP>/pytest_rollback.py",
+      "end_utc": "2027-01-02T16:37:36Z",
+      "independent_os_status": true,
+      "os_wait_returncode": 44,
+      "runner_reported_exit_code": 44,
+      "start_utc": "2027-01-02T16:37:20Z"
+    },
+    "rows": [
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_quantize_dequantize.log",
+        "node": "test_quantized.py::TestQuantized::test_quantize_dequantize",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_quantize_dequantize"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_mxfp4_quantize_dequantize.log",
+        "node": "test_quantized.py::TestQuantized::test_mxfp4_quantize_dequantize",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_mxfp4_quantize_dequantize"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_mxfp8_quantize_dequantize.log",
+        "node": "test_quantized.py::TestQuantized::test_mxfp8_quantize_dequantize",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_mxfp8_quantize_dequantize"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_mxfp8_block_scale_does_not_saturate.log",
+        "node": "test_quantized.py::TestQuantized::test_mxfp8_block_scale_does_not_saturate",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_mxfp8_block_scale_does_not_saturate"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_nvfp4_quantize_dequantize.log",
+        "node": "test_quantized.py::TestQuantized::test_nvfp4_quantize_dequantize",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_nvfp4_quantize_dequantize"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qqmv.log",
+        "node": "test_quantized.py::TestQuantized::test_qqmv",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qqmv"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qqmm.log",
+        "node": "test_quantized.py::TestQuantized::test_qqmm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qqmm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qqmm_global_scale_matrix_kernels.log",
+        "node": "test_quantized.py::TestQuantized::test_qqmm_global_scale_matrix_kernels",
+        "rc": 0,
+        "status": "SKIP",
+        "test": "test_qqmm_global_scale_matrix_kernels"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_large_dims.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_large_dims",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_large_dims"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_non_transposed.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_non_transposed",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_non_transposed"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_small_m_block.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_small_m_block",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_small_m_block"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_vjp.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_vjp",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_vjp"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_jvp.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_jvp",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_jvp"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_shapes.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_shapes",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_shapes"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmv.log",
+        "node": "test_quantized.py::TestQuantized::test_qmv",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmv"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_qmv.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_qmv",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_qmv"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_qmv_large_output.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_qmv_large_output",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_qmv_large_output"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmv_wide.log",
+        "node": "test_quantized.py::TestQuantized::test_qmv_wide",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmv_wide"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qvm.log",
+        "node": "test_quantized.py::TestQuantized::test_qvm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qvm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qvm_splitk.log",
+        "node": "test_quantized.py::TestQuantized::test_qvm_splitk",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qvm_splitk"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qvm_splitk_multi_row.log",
+        "node": "test_quantized.py::TestQuantized::test_qvm_splitk_multi_row",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qvm_splitk_multi_row"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_qvm.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_qvm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_qvm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_qmm_non_multiple_of_32.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_qmm_non_multiple_of_32",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_qmm_non_multiple_of_32"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_qmm_non_multiple_of_32_vjp.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_qmm_non_multiple_of_32_vjp",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_qmm_non_multiple_of_32_vjp"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_gather_qmm_non_multiple_of_32.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_gather_qmm_non_multiple_of_32",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_gather_qmm_non_multiple_of_32"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_mode_error_cases.log",
+        "node": "test_quantized.py::TestQuantized::test_mode_error_cases",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_mode_error_cases"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_throw.log",
+        "node": "test_quantized.py::TestQuantized::test_throw",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_throw"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_small_matrix.log",
+        "node": "test_quantized.py::TestQuantized::test_small_matrix",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_small_matrix"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_non_multiples.log",
+        "node": "test_quantized.py::TestQuantized::test_non_multiples",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_non_multiples"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmv_small_non_multiples.log",
+        "node": "test_quantized.py::TestQuantized::test_qmv_small_non_multiples",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmv_small_non_multiples"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qqmm.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qqmm",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qqmm"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qqmm_global_scale_matrix_paths.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qqmm_global_scale_matrix_paths",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qqmm_global_scale_matrix_paths"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_qmm_fp_type.log",
+        "node": "test_quantized.py::TestQuantized::test_qmm_fp_type",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_qmm_fp_type"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_matmul_grad.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_matmul_grad",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_matmul_grad"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_matrix_path.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_matrix_path",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_matrix_path"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_sorted.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_sorted",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_sorted"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_sorted_nax_large_m.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_sorted_nax_large_m",
+        "rc": 0,
+        "status": "SKIP",
+        "test": "test_gather_qmm_sorted_nax_large_m"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_sorted_sliced_weight.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_sorted_sliced_weight",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_sorted_sliced_weight"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_sorted_unaligned_k.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_sorted_unaligned_k",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_sorted_unaligned_k"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_grad.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_grad",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_grad"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_vjp_scales_biases.log",
+        "node": "test_quantized.py::TestQuantized::test_vjp_scales_biases",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_vjp_scales_biases"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_fp_vjp_scales_throws.log",
+        "node": "test_quantized.py::TestQuantized::test_fp_vjp_scales_throws",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_fp_vjp_scales_throws"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_gather_qmm_global_scale.log",
+        "node": "test_quantized.py::TestQuantized::test_gather_qmm_global_scale",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_gather_qmm_global_scale"
+      },
+      {
+        "log": "<TMP>/r4960-ruling4984-pytest/test_quantize_strided.log",
+        "node": "test_quantized.py::TestQuantized::test_quantize_strided",
+        "rc": 1,
+        "status": "FAIL",
+        "test": "test_quantize_strided"
+      }
+    ],
+    "summary": {
+      "counts": {
+        "COLLECTION_ERROR": 0,
+        "ERROR": 0,
+        "FAIL": 44,
+        "PASS": 0,
+        "SKIP": 2,
+        "TIMEOUT": 0
+      },
+      "runner_rc": 44,
+      "tests": 46
+    },
+    "test_count_gate_pass": true
+  },
+  "ruling": "RULING-4984",
+  "verdict": "HOLD"
+}
