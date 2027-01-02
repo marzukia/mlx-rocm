@@ -54,7 +54,7 @@ Run the existing frozen-prompt reference runner once, capturing packed, unpacked
 ## GATES / ENVIRONMENT
 
 gates: ruff check ✗ rc=1 — `/home/cloudy/.local/bin/ruff` 0.17.8; Python 3.13.12; SIM401 at `evidence/p13-1218/r4960-ruling-4970/audit_ruling_4970.py:142:40`; 1 error.
-gates: ruff format --check ✗ rc=1 — ruff 0.17.8; 1 file would be reformatted, 3735 already formatted (3736 checked); same pre-existing Python file.
+gates: ruff format --check ✗ rc=1 — ruff 0.17.8; final-branch rerun: 1 file would be reformatted, 3736 already formatted (3737 checked); same pre-existing Python file.
 gates: targeted tests ✗ rc=1 — `/usr/bin/python3` 3.13.12; `No module named pytest`; 0 tests executed for `tests/test_qwen3_generation.py`.
 model_origin: toggle
 
