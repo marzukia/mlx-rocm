@@ -21,5 +21,5 @@ A fresh review must use the explicit reference checkout, a narrower source set, 
 ## Run 4982 salvage continuation record
 
 - Branch: `review/r4982-structural-path-map`, created from record `4a1043ff15fb2b4f7fbd5b12633de1fa06aab9a4`; salvage `fleetwork-salvage/4979` remains preserved.
-- Card: [R4982 structural path map](https://github.com/marzukia/mlx-rocm/blob/72c4c888e46b7f6e16cc109cdeead33abf22d8fc/evidence/p13-1218/r4960-focused-gap-reviews/R4982-STRUCTURAL-PATH-MAP-CARD.md) (card commit `72c4c888e46b7f6e16cc109cdeead33abf22d8fc`).
+- Card: [R4982 structural path map](https://github.com/marzukia/mlx-rocm/blob/review/r4982-structural-path-map/evidence/p13-1218/r4960-focused-gap-reviews/R4982-STRUCTURAL-PATH-MAP-CARD.md) (branch `review/r4982-structural-path-map`; the delivered commit is recorded in the run summary).
 - Result: source-level structural hypotheses only; no new decode measurement. Gates are NOT RUN because no Python file changed.
